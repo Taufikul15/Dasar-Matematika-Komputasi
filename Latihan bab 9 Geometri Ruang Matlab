@@ -1,0 +1,128 @@
+>> % BAB 9 GEOMETRI PADA RUANG
+>> % SOAL 9.1
+Po = [ 2  6  2 ];
+P1 = [ 1  5  2 ];
+plot3([ Po(1)  P1(1)], [Po(2)  P1(2)], [Po(3) 
+P1(3)],’r’) 
+grid on 
+
+>> % SOAL 9.2
+Po = [ 2  3  1 ];
+P1 = [ 1  4  2 ];    
+P2 = [ 1  1  3 ];    
+P3 = [ 2  1  5 ];    
+P4 = [ 1  5  2 ]; 
+%
+x  = [Po(1), P1(1), P2(1), P3(1), P4(1)];
+y  = [Po(2), P1(2), P2(2), P3(2), P4(2)];
+z  = [Po(3), P1(3), P2(3), P3(3), P4(3)];
+plot3(x,y,z) 
+grid on 
+
+>> % SOAL 9.3
+% 9.3 (a) Vektor u
+figure
+Po = [ 2  2  2 ];
+u  = [ 2  1  2 ];
+quiver3(Po(1), Po(2), Po(3), u(1), u(2), u(3), 0)
+title('Vektor u')
+grid on
+
+% 9.3 (b) Vektor v
+figure
+Po = [ 2  2  2 ];
+v  = [ 2 -3  5 ];
+quiver3(Po(1), Po(2), Po(3), v(1), v(2), v(3), 0)
+title('Vektor v')
+grid on
+
+% 9.3 (c) Vektor w = u + v
+figure
+w = u + v;
+quiver3(Po(1), Po(2), Po(3), w(1), w(2), w(3), 0, 'r')
+title('Vektor w')
+grid on
+
+% 9.3 (d) Vektor r = u - v
+figure
+r = u - v;
+quiver3(Po(1), Po(2), Po(3), r(1), r(2), r(3), 0, 'b')
+title('Vektor r')
+grid on
+
+>> % SOAL 9.4
+% 9.4 (a) Vektor u
+figure
+Po = [ 3  3  3 ];
+u  = [ 4  2  1 ];
+quiver3(Po(1), Po(2), Po(3), u(1), u(2), u(3), 0)
+title('Vektor u')
+grid on
+
+% 9.4 (b) Vektor v
+figure
+Po = [ 3  3  3 ];
+v  = [-1  2  8 ];
+quiver3(Po(1), Po(2), Po(3), v(1), v(2), v(3), 0)
+title('Vektor v')
+grid on
+
+% 9.4 (c) Vektor w = u + v
+figure
+w = u + v;
+quiver3(Po(1), Po(2), Po(3), w(1), w(2), w(3), 0, 'r')
+title('Vektor w')
+grid on
+
+% 9.4 (d) Vektor r = u - v
+figure
+r = u - v;
+quiver3(Po(1), Po(2), Po(3), r(1), r(2), r(3), 0, 'b')
+title('Vektor r')
+grid on
+
+>> % SOAL 9.5
+% Vektor 
+u = [ 2.0000   -1.0000    4.0000];
+
+% Proses Perhitungan Sudut Alpha  
+u_norm  = norm(u);
+u_alpha = u(1)/u_norm;
+theta = acosd(u_alpha);
+
+% Proses Perhitungan Sudut Beta 
+u_beta = u(2)/u_norm;
+beta = acosd(u_beta);
+
+% Proses Perhitungan Sudut Gamma 
+u_gamma = u(3)/u_norm;
+gamma = acosd(u_gamma);
+
+% Tampilkan Hasil Perhitungan 
+fprintf('Sudut Alpha  = %10.5g \n',theta)
+fprintf('Sudut Beta   = %10.5g \n',beta)
+fprintf('Sudut Beta   = %10.5g \n',gamma)
+
+Sudut Alpha  =     64.123 
+Sudut Beta   =      102.6 
+Sudut Beta   =     29.206 
+
+>> % SOAL 9.6
+% Vektor u dan v
+u = [ 2.0000   1.0000    3.0000];
+v = [ 3.0000   4.0000    6.0000];
+
+% Hasil Kali u x v 
+uv = cross(u,v)
+
+uv = 1×3
+     -6     -3     5
+
+>> % Hasil Kali v x u 
+vu = cross(v,u)
+
+vu = 1×3
+     6     3     -5
+
+
+>> 
