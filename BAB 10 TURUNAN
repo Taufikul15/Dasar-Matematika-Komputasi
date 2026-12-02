@@ -1,0 +1,301 @@
+>> % BAB 10 TURUNAN
+>> % SOAL 10.1
+x = -10.0000 : 0.4000 : 10.0000;
+y = -10.0000 : 0.4000 : 10.0000;
+[X,Y] = meshgrid(x,y);
+Z = 2*X*cos(2*Y);
+surf(X,Y,Z)
+xlabel('x')
+ylabel('y')
+zlabel('z')
+
+>> % SOAL 10.2
+syms x h;
+f1  = sin(2*x)/2*x
+f2  = (cos(2*x + h) - cos(2*x))/h
+ 
+f1 =
+ 
+(x*sin(2*x))/2
+ 
+ 
+f2 =
+ 
+(cos(h + 2*x) - cos(2*x))/h
+ 
+>> disp('Hasil Limit')
+f1_a = limit(f1) 
+f2_a = limit(f2, h, 0)
+Hasil Limit
+ 
+f1_a =
+ 
+0
+ 
+ 
+f2_a =
+ 
+-sin(2*x)
+ 
+>> % SOAL 10.3
+syms t;
+f1  = (2*t^6) + (5*t^2) + 10  
+f2  = (2*cos(t))
+f3  = (2*t^6) + (10*cos(t))
+f4  = (2*t^5) + (5*t) + 10
+f5  = (2*sin(2*t))
+%
+f1_a = diff(f1) 
+f2_a = diff(f2)
+f3_a = diff(f3) 
+f4_a = subs(diff(f4),2)
+f5_a = subs(diff(f5),0)
+ 
+f1 =
+ 
+2*t^6 + 5*t^2 + 10
+ 
+ 
+f2 =
+ 
+2*cos(t)
+ 
+ 
+f3 =
+ 
+10*cos(t) + 2*t^6
+ 
+ 
+f4 =
+ 
+2*t^5 + 5*t + 10
+ 
+ 
+f5 =
+ 
+2*sin(2*t)
+ 
+ 
+f1_a =
+ 
+12*t^5 + 10*t
+ 
+ 
+f2_a =
+ 
+-2*sin(t)
+ 
+ 
+f3_a =
+ 
+12*t^5 - 10*sin(t)
+ 
+ 
+f4_a =
+ 
+165
+ 
+ 
+f5_a =
+ 
+4
+
+>> % SOAL 10.4
+syms t;
+f1  = cos(4*t)
+%
+f1_a = diff(f1,3) 
+f1_b = diff(f1,4)
+f1_c = diff(f1,7) 
+f1_d = diff(f1,12)
+f1_e = diff(f1,15)
+ 
+f1 =
+ 
+cos(4*t)
+ 
+ 
+f1_a =
+ 
+64*sin(4*t)
+ 
+ 
+f1_b =
+ 
+256*cos(4*t)
+ 
+ 
+f1_c =
+ 
+16384*sin(4*t)
+ 
+ 
+f1_d =
+ 
+16777216*cos(4*t)
+ 
+ 
+f1_e =
+ 
+1073741824*sin(4*t)
+ 
+>> % SOAL 10.5
+ syms z x y;
+z  = (y^2)* cos(y*(x^2))
+%
+z_x = diff(z,x) 
+z_y = diff(z,y) 
+ 
+z =
+ 
+y^2*cos(x^2*y)
+ 
+ 
+z_x =
+ 
+-2*x*y^3*sin(x^2*y)
+ 
+ 
+z_y =
+ 
+2*y*cos(x^2*y) - x^2*y^2*sin(x^2*y)
+ 
+>> % SOAL 10.6
+syms x y;
+f  = (y*exp(x))-sin(y/x) + (y^3)*x^2
+%
+fxx = diff(f,x,2) 
+fyy = diff(f,y,2) 
+fx  = diff(f,x);
+fxy = diff(fx,y)
+fy  = diff(f,y);
+fyx = diff(fy,x)
+ 
+f =
+ 
+x^2*y^3 - sin(y/x) + y*exp(x)
+ 
+ 
+fxx =
+ 
+y*exp(x) + 2*y^3 + (y^2*sin(y/x))/x^4 - (2*y*cos(y/x))/x^3
+ 
+ 
+fyy =
+ 
+sin(y/x)/x^2 + 6*x^2*y
+ 
+ 
+fxy =
+ 
+exp(x) + cos(y/x)/x^2 + 6*x*y^2 - (y*sin(y/x))/x^3
+ 
+ 
+fyx =
+ 
+exp(x) + cos(y/x)/x^2 + 6*x*y^2 - (y*sin(y/x))/x^3
+ 
+>> % SOAL 10.7
+syms x y z;
+f  = (z*y) + (4*y*z) + (5*z*x)
+%
+fx = diff(f,x) 
+fy = diff(f,y) 
+fz  = diff(f,z);
+ 
+f =
+ 
+5*x*z + 5*y*z
+ 
+ 
+fx =
+ 
+5*z
+ 
+ 
+fy =
+ 
+5*z
+ 
+>> % SOAL 10.8
+syms x y z
+f = 2*x*y*sin(z) + 3*z*sin(x)*cos(x);
+p = gradient(f, [x, y, z])
+ 
+p =
+ 
+3*z*cos(x)^2 - 3*z*sin(x)^2 + 2*y*sin(z)
+                              2*x*sin(z)
+          3*cos(x)*sin(x) + 2*x*y*cos(z)
+ 
+>> % soal 10.9
+syms x y
+f = -(cos(4*x) + sin(4*y))^3;
+g = gradient(f, [x, y])
+%
+[X, Y] = meshgrid(-1:.1:1,-1:.1:1);
+G1 = subs(g(1), [x y], {X,Y});
+G2 = subs(g(2), [x y], {X,Y});
+quiver(X, Y, G1, G2)
+ 
+g =
+ 
+ 12*sin(4*x)*(cos(4*x) + sin(4*y))^2
+-12*cos(4*y)*(cos(4*x) + sin(4*y))^2
+
+>>  % SOAL 10.10
+syms u v x y z;
+% Fungsi - Fungsi Turunan 
+f1 = u^2;
+u1 = sin(v);
+v1 = 6*x^2;
+% Turunan Setiap Fungsi 
+fu = diff(f1,u); 
+uv = diff(u1,v);
+vx = diff(v1,x);
+% Substitusi Setiap Turunan 
+f1 = subs(fu,u1);
+f2 = subs(f1,v1);
+f3 = subs(uv,v1);
+f4 = vx;
+% Turunan Dengan Aturan Rantai 
+dy_dx = f2*f3*f4
+ 
+dy_dx =
+ 
+24*x*cos(6*x^2)*sin(6*x^2)
+ 
+>> % SOAL 10.11
+f = inline('y.^3 - 3*y.*x.^2','x','y')
+[X,Y] = meshgrid(-1:0.10:1);
+subplot(1,2,1)
+surf(X,Y,f(X,Y));
+[XX,YY] = meshgrid(-4:0.050:4);
+subplot(1,2,2);
+contour(XX,YY,f(XX,YY),'k');
+
+
+f = 
+
+     Inline function:
+     f(x,y) = y.^3 - 3*y.*x.^2
+
+>> % SOAL 10.12
+v = [ 4.0000   3.0000    1.0000    2.0000 ...
+      5.0000   8.0000    9.0000    7.0000]
+[V_max,i_max] = max(v);
+[V_min,i_min] = min(v);
+%
+fprintf('Nilai Maksimum dari Vektor v         = %10.5g \n',V_max)
+fprintf('Nilai Maksimum Berada Pada Posisi Ke = %10.5g \n',i_max)
+fprintf('Nilai Minimum dari Vektor v          = %10.5g \n',V_min)
+fprintf('Nilai Minimum Berada Pada Posisi Ke  = %10.5g \n',i_min)
+
+
+v = 1×8
+     4     3     1     2     5     8     9     7
+
+Nilai Maksimum dari Vektor v         =          9 
+Nilai Maksimum Berada Pada Posisi Ke =          7 
+Nilai Minimum dari Vektor v          =          1 
+Nilai Minimum Berada Pada Posisi Ke  =          3 
